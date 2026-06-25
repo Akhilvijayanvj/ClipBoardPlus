@@ -1,0 +1,25 @@
+name: ClipBoardPlus
+options:
+  bundleIdPrefix: com.clipboardplus
+  deploymentTarget:
+    macOS: 14.0
+packages:
+  KeyboardShortcuts:
+    url: https://github.com/sindresorhus/KeyboardShortcuts
+    from: 1.16.0
+targets:
+  ClipBoardPlus:
+    type: application
+    platform: macOS
+    settings:
+      PRODUCT_NAME: "ClipBoard+"
+    sources: [Sources]
+    dependencies:
+      - package: KeyboardShortcuts
+    info:
+      path: Sources/Info.plist
+      properties:
+        LSUIElement: true
+        NSPrincipalClass: NSApplication
+        NSSupportsAutomaticTermination: true
+        NSSupportsSuddenTermination: true
